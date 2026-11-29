@@ -1,7 +1,10 @@
 import { PAL, clamp, seg, eo, eio, lerp, ellipse, rect, rrect, spline, shape, ink, plane, star, sparkle, rays, paperFinish, setClock, twos, TAU } from './engine/toon.js';
 import { drawHand } from './engine/chars.js';
 
-const W = 1080, H = 1920, canvas = document.querySelector('#c'), ctx = canvas.getContext('2d');
+const wideMode = new URLSearchParams(location.search).get('wide') === '1';
+const W = wideMode ? 1920 : 1080, H = wideMode ? 1080 : 1920;
+const canvas = document.querySelector('#c'), ctx = canvas.getContext('2d');
+canvas.width = W; canvas.height = H;
 const timeline = await fetch('./timeline.json').then(r => r.json());
 const pack = new Image(), logo = new Image();
 pack.src = './assets/triva-thai-tea.png'; logo.src = './assets/triva-logo.png';
@@ -186,6 +189,64 @@ function drawModelSheet() {
   });
   txt('Held body · animated hands and expressions · four-color print logic',540,1760,26,inkCol,600,'center',970);
 }
+function drawBGWide(scene) {
+  ctx.fillStyle=scene.ground; ctx.fillRect(0,0,W,H);
+  plane(ctx,rect(0,780,W,300),scene.id==='hero'?'#E6D8BC':'#D4C29F',{grain:.2});
+  ink(ctx,[[0,781],[260,778],[510,782],[760,779],[1010,782],[1280,778],[1530,782],[1760,779],[1920,781]],4,{seed:205,breaks:.17,taper:false});
+  star(ctx,180,290,30,{fill:'#F3D37F',line:0,grain:.15,seed:206});
+  sparkle(ctx,1740,300,24,{fill:cream,seed:207});
+}
+function drawHeaderWide(title,kicker='') {
+  if(kicker) txt(kicker,960,35,28,coral,700,'center',1600);
+  shape(ctx,rrect(190,66,1540,112,24,8),{fill:cream,line:4,seed:208,grain:.12,breaks:.15});
+  txt(title,960,121,54,inkCol,750,'center',1460);
+}
+function drawCaptionWide(t) {
+  const c=captions.find(v=>t>=v.start&&t<v.start+v.duration); if(!c)return;
+  const alpha=Math.min(1,local(t,c.start,c.start+.12),local(c.start+c.duration-t,0,.12));
+  ctx.save();ctx.globalAlpha=clamp(alpha);
+  shape(ctx,rrect(150,934,1620,100,24,7),{fill:cream,line:4,seed:209,grain:.14,breaks:.12,shade:[{pts:rect(160,944,1620,100),color:'#7B4B2E',alpha:.14}]});
+  txt(c.caption||c.text,960,984,37,inkCol,700,'center',1500);ctx.restore();
+}
+function drawHeroWide(t) {
+  drawHeaderWide('TRIVA ชาไทยสำเร็จรูป','พักสักแก้ว');
+  rays(ctx,1320,520,32,360,'#E8B43A',{inner:150,alpha:.21,rot:-Math.PI/2});
+  drawCup(530,670,.83,.72,false);
+  const p=seg(t,25.4,26.2);drawPack(1320,520,460*lerp(.9,1,p));
+  drawLogo(960,715,245);
+  shape(ctx,rrect(680,844,560,70,18,6),{fill:teal,line:4,seed:210,grain:.12,breaks:.12});
+  txt('100 กรัม · พร้อมชงแล้ววันนี้',960,879,34,cream,700,'center',520);
+}
+function drawWideFrame(t) {
+  window.__t=t;setClock(t);ctx.clearRect(0,0,W,H);
+  const sc=currentSection(t);drawBGWide(sc);
+  const push=1.006+.012*Math.sin(Math.PI*clamp((t-sc.start)/(sc.end-sc.start)));
+  ctx.save();ctx.translate(W/2,H/2);ctx.scale(push,push);ctx.translate(-W/2,-H/2);
+  if(sc.id==='fussy-morning') {
+    drawHeaderWide('ชาไทย...แต่ขอชงง่ายหน่อย','ช่วงพักของเรา');drawPot(545,620,.66);drawHost(t,'focus','present',1190,800,.56);
+    if(t>1.5){star(ctx,1490,350,48,{fill:'#F3D37F',line:4,seed:211});txt('อืม...',1490,350,32,inkCol,700);}
+  } else if(sc.id==='reveal') {
+    drawHeaderWide('เจอแล้ว! TRIVA','ชาไทยสำเร็จรูป');drawHost(t,'wow','point',565,806,.53);drawPack(1320,500,345);
+    shape(ctx,rrect(1140,700,250,88,20,6),{fill:cream,line:4,seed:212,grain:.12});txt('2 กรัม',1265,744,48,coral,700);
+  } else if(sc.id==='scoop') {
+    drawHeaderWide('ชงง่าย ไม่ต้องต้มใบชา','เริ่มต้นแค่สองกรัม');drawHost(t,'neutral','point',500,806,.51);drawPack(1450,510,320);drawSpoon(900,700,-.16);drawLeaf(310,500,.53,-.24);
+    for(let i=0;i<5;i++)sparkle(ctx,1060+i*25,685-i*8,9,{fill:'#F3D37F',seed:213+i});
+  } else if(sc.id==='stir') {
+    drawHeaderWide('คนเบาๆ ให้เข้ากัน','หอมวนิลลาอ่อนๆ');drawCup(960,665,1.55,.75,false);
+    const a=local(t,11.2,14.1)*TAU*2;ink(ctx,spline([[580,650],[700,475],[960+260*Math.cos(a),570+135*Math.sin(a)],[1220,560],[1340,690]],false,10),10,{seed:220,color:'#D87632',upto:local(t,11.15,13.7),breaks:.13});
+    rays(ctx,960,600,26,280,'#E8B43A',{inner:145,alpha:.16,rot:-a});
+  } else if(sc.id==='sip') {
+    drawHeaderWide('พักจิบชาไทยสักแก้ว','เข้มข้น หอม ละมุน');drawHost(t,'happy','sip',650,806,.55);drawCup(1320,650,1.0,.72,false);
+    sparkle(ctx,1400,390,32,{fill:cream,seed:221});star(ctx,440,520,25,{fill:'#E8B43A',seed:222,line:0});
+  } else if(sc.id==='origin-aroma') {
+    drawHeaderWide('ชงง่าย ไม่ต้องต้มใบชา','พักจิบสบายๆ');drawHost(t,'happy','present',690,806,.55);drawCup(1350,660,.97,.72,false);
+  } else if(sc.id==='ease') {
+    drawHeaderWide('เข้มข้น หอม ละมุน','สไตล์ชาไทยแท้ๆ');drawLeaf(700,530,.76,-.24);drawScent(1050,470);drawCup(820,670,.96,.78,false);drawPack(1410,535,335);
+  } else drawHeroWide(t);
+  const turn=sections.slice(1).map(s=>s.start).find(v=>t>v-.16&&t<v+.16);
+  if(turn!==undefined){const p=local(t,turn-.16,turn+.16);ctx.save();ctx.globalAlpha=.65*(1-p);shape(ctx,ellipse(960,540,160+430*p,160+430*p,72),{fill:cream,line:10,seed:223,grain:.1,breaks:.1});ctx.restore();}
+  ctx.restore();drawCaptionWide(t);paperFinish(ctx,W,H,.11);
+}
 function drawFrame(t) {
   if(modelMode) { drawModelSheet(); return; }
   window.__t=t; setClock(t); ctx.clearRect(0,0,W,H);
@@ -227,8 +288,20 @@ function drawFrame(t) {
   paperFinish(ctx,W,H,.11);
 }
 
-window.render = drawFrame;
+window.render = wideMode ? drawWideFrame : drawFrame;
 window.TEXTS = t => {
+  if(wideMode) {
+    const s=currentSection(t),c=captions.find(v=>t>=v.start&&t<v.start+v.duration),out=[];
+    const titles={
+      'fussy-morning':'ชาไทย...แต่ขอชงง่ายหน่อย','reveal':'เจอแล้ว! TRIVA','scoop':'ชงง่าย ไม่ต้องต้มใบชา',
+      'stir':'คนเบาๆ ให้เข้ากัน','sip':'พักจิบชาไทยสักแก้ว','origin-aroma':'ชงง่าย ไม่ต้องต้มใบชา',
+      'ease':'เข้มข้น หอม ละมุน','hero':'TRIVA ชาไทยสำเร็จรูป'
+    };
+    out.push({id:'wide-title',text:titles[s.id],x0:190,y0:66,x1:1730,y1:178});
+    if(s.id==='hero')out.push({id:'wide-cta',text:'100 กรัม · พร้อมชงแล้ววันนี้',x0:680,y0:844,x1:1240,y1:914});
+    if(c)out.push({id:'wide-caption-'+c.file,text:c.caption||c.text,x0:150,y0:934,x1:1770,y1:1034});
+    return out;
+  }
   const out=[]; const s=currentSection(t);
   const c=captions.find(v=>t>=v.start&&t<v.start+v.duration);
   if(s.id==='hero') { out.push({id:'hero-title',text:'TRIVA ชาไทยสำเร็จรูป',x0:70,y0:220,x1:1010,y1:345}); if(t>=25.52) out.push({id:'hero-cta',text:'100 กรัม · พร้อมชงแล้ววันนี้',x0:175,y0:1482,x1:905,y1:1566}); }
