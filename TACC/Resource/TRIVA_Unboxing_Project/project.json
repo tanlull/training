@@ -1,0 +1,18 @@
+{
+  "output": "/Users/tan/git/Training/TAAC/Output/Unboxing/TRIVA_ThaiTea_Unboxing_New.mp4",
+  "frame": {"aspect": "9:16", "width": 1080, "fps": 30},
+  "clips": [
+    {"src": "clips/scene_01.mp4", "in": 0, "out": 3.75},
+    {"src": "clips/scene_02.mp4", "in": 0, "out": 3.75},
+    {"src": "clips/scene_03.mp4", "in": 0, "out": 3.75},
+    {"src": "clips/scene_04.mp4", "in": 0, "out": 3.75}
+  ],
+  "transition": {"type": "none", "duration": 0},
+  "graphics": [
+    {"template": "sticker", "text": "เปิดกล่อง TRIVA", "position": "bottom-left", "start": 0, "end": 3, "primary": "00AFA3", "text_color": "FFFFFF"},
+    {"template": "sticker", "text": "ใช้ผงชาเพียง 2 กรัม", "position": "bottom-left", "start": 10.5, "end": 15, "primary": "00AFA3", "text_color": "FFFFFF"}
+  ],
+  "overlays": [
+    {"image": "/Users/tan/git/Training/TAAC/Resource/triva68_logo.png", "position": "top-right", "scale": 190, "margin": 48, "opacity": 0.95}
+  ]
+}
