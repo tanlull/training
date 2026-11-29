@@ -14,8 +14,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
 RES = ROOT / "Resource"
-OUT = ROOT / "Output"
-OUT.mkdir(exist_ok=True)
+OUT = ROOT / "Output" / "Unboxing"
+OUT.mkdir(parents=True, exist_ok=True)
 TMP = Path(tempfile.mkdtemp(prefix="unbox_"))
 FONTS = Path.home() / "Library/Fonts"
 F_BOLD, F_MED, F_LIGHT = (str(FONTS / f"Kanit-{w}.ttf") for w in ("Bold", "Medium", "Light"))

@@ -1,0 +1,28 @@
+ชาไทยข้ามมิติ (Thai Tea, Across Dimensions): third-party assets and tools
+
+Picture
+- Everything drawn in code (Canvas 2D). Vector "boil" engine toon.js adapted from the Lemo-Opuscar library's
+  Sci-Fi Sitcom Toon style (github.com/lemomo-ai/lemo-opuscar), under that library's licence.
+- Style inspired by adult-swim-era sci-fi sitcom cartoons (grammar only; all characters and designs original).
+- Product: TRIVA Thai tea powder, drawn as a cartoon stand-in from the user's brief. The TRIVA name and product
+  belong to their owner; the user is responsible for its use.
+
+Fonts (Google Fonts, SIL Open Font License 1.1)
+- Mitr (Cadson Demak)          https://github.com/google/fonts/tree/main/ofl/mitr
+- Chakra Petch (Cadson Demak)  https://github.com/google/fonts/tree/main/ofl/chakrapetch
+- Chonburi (Cadson Demak)      https://github.com/google/fonts/tree/main/ofl/chonburi
+- Bungee (David Jonathan Ross) https://github.com/google/fonts/tree/main/ofl/bungee
+
+Voice (Thai text-to-speech; see build.sh for which one the delivered cut uses)
+- Delivered cut: Google Gemini TTS (model gemini-2.5-flash-preview-tts, prebuilt voice "Zephyr") via the Gemini API,
+  with the user's own API key — generated speech; check Google's Gemini API terms before commercial use.
+- Alternative: Microsoft Edge neural TTS, voice th-TH-PremwadeeNeural, via edge-tts (https://github.com/rany2/edge-tts, LGPL-3.0)
+  — an online Microsoft service; check Microsoft's terms before commercial use.
+- Fallback: Apple macOS system voice "Kanya" (th_TH), via the `say` command — check Apple's terms before commercial use.
+
+Music and sound effects
+- Original score and all sound effects synthesized in code (numpy / scipy); no samples.
+  Helper functions from the library's core/audio/sfx.py.
+
+Tools
+- Rendering, loudness and mux: Lemo-Opuscar core tools, headless Chromium (Playwright), FFmpeg.

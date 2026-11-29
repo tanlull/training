@@ -1,0 +1,22 @@
+v1 3.489
+v2 2.761
+v3 1.197
+v4 1.342
+v5 0.876
+v6 3.308
+v7 2.27
+fetch v8
+  retry 1 NoAudioReceived
+  retry 2 NoAudioReceived
+  retry 3 NoAudioReceived
+v8 2.404
+fetch v9
+  retry 1 NoAudioReceived
+  retry 2 NoAudioReceived
+  retry 3 NoAudioReceived
+  retry 4 NoAudioReceived
+  retry 5 NoAudioReceived
+  retry 6 NoAudioReceived
+  retry 7 NoAudioReceived
+  retry 8 NoAudioReceived
+edge-tts refused line v9

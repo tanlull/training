@@ -1,5 +1,5 @@
 {
-  "output": "/Users/tan/git/Training/TAAC/Resource/TRIVA_ThaiTea_Unboxing_New.mp4",
+  "output": "/Users/tan/git/Training/TAAC/Output/Unboxing/TRIVA_ThaiTea_Unboxing_New.mp4",
   "frame": {"aspect": "9:16", "width": 1080, "fps": 30},
   "clips": [
     {"src": "clips/scene_01.mp4", "in": 0, "out": 3.75},

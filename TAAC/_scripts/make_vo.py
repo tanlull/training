@@ -29,21 +29,31 @@ def ok(p):
     return p.exists() and p.stat().st_size > 1000
 
 
-async def edge_all(tmp):
-    import edge_tts
+async def edge_all(tmp, attempts=6):
+    """Lines that came back are cached in Resource/vo/edge_cache (keyed by text), so a
+    rerun after the service refuses a line only fetches the missing ones."""
+    import edge_tts, hashlib, shutil
+    cache = VO_DIR / "edge_cache"
+    cache.mkdir(parents=True, exist_ok=True)
     for i, text in enumerate(LINES, 1):
         p = tmp / f"vo{i}.mp3"
-        for k in range(6):
+        c = cache / (hashlib.sha1(text.encode()).hexdigest()[:12] + ".mp3")
+        if ok(c):
+            shutil.copy(c, p)
+            print(f"edge-tts line {i} cached")
+            continue
+        for k in range(attempts):
             try:
                 await edge_tts.Communicate(text, "th-TH-PremwadeeNeural", rate="+5%").save(str(p))
                 if ok(p):
                     break
             except Exception:
                 pass
-            await asyncio.sleep(2 + 2 * k)
+            await asyncio.sleep(min(30, 2 + 3 * k))
         if not ok(p):
             print(f"edge-tts refused line {i}")
             return False
+        shutil.copy(p, c)
         print(f"edge-tts line {i} ok")
     return True
 
@@ -69,7 +79,8 @@ def main():
         return
     tmp = Path(tempfile.mkdtemp(prefix="vo_"))
     used = None
-    if engine in ("auto", "edge") and asyncio.run(edge_all(tmp)):
+    # asked for edge explicitly: keep trying longer, and keep the old files if it still fails
+    if engine in ("auto", "edge") and asyncio.run(edge_all(tmp, 15 if engine == "edge" else 6)):
         used = "edge-tts th-TH-PremwadeeNeural"
     elif engine in ("auto", "gtts") and gtts_all(tmp):
         used = "gTTS th (atempo 1.18)"

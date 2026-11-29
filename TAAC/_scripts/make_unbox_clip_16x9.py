@@ -3,7 +3,7 @@
 
 Scene timing follows the voice-over, so make that first:
     python3 _scripts/make_vo.py
-    python3 _scripts/make_unbox_clip_16x9.py            # -> Output/TRIVA_ThaiTea_Unbox_16x9.mp4
+    python3 _scripts/make_unbox_clip_16x9.py            # -> Output/Unboxing/TRIVA_ThaiTea_Unbox_16x9.mp4
     python3 _scripts/make_unbox_clip_16x9.py preview 3 9   # stills at t=3s, 9s
 Graphics (box, lid, cards, badge, Thai text) come from make_unbox_clip.py (9:16 version).
 """
